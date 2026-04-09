@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Финконтроль - Коммерческое предложение</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            scroll-behavior: smooth;
+        }
+        .font-heading {
+            font-family: 'Outfit', sans-serif;
+        }
+        input[type=range] {
+            -webkit-appearance: none;
+            width: 100%;
+            background: transparent;
+        }
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 18px;
+            width: 18px;
+            border-radius: 50%;
+            background: #344966; /* Синий цвет из основной палитры */
+            cursor: pointer;
+            margin-top: -5px;
+            transition: transform 0.1s;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        input[type=range]::-webkit-slider-thumb:hover {
+            transform: scale(1.2);
+        }
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 8px;
+            cursor: pointer;
+            background: #B4CDED; /* Светло-голубой трек */
+            border-radius: 8px;
+        }
+        .number-transition {
+            transition: all 0.3s ease-out;
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-[#E9F0F8] text-[#0D1821] selection:bg-[#B4CDED]/50 overflow-x-hidden">
+    
+    <nav class="fixed top-0 w-full bg-[#E9F0F8]/90 backdrop-blur-md border-b border-[#B4CDED] z-50 shadow-sm">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 py-4 flex justify-between items-center">
+            <div class="text-xl font-bold tracking-tight text-[#0D1821] font-heading">
+                фин<span class="text-[#344966]">контроль</span>
+            </div>
+            <a href="#calculator" class="text-sm font-medium text-[#7D92AD] hover:text-[#0D1821] transition-colors">
+                перейти к расчету
+            </a>
+        </div>
+    </nav>
+
+    <main class="pt-24 pb-32 overflow-x-hidden">
+        
+        <section class="max-w-5xl mx-auto px-4 sm:px-6 py-16 md:py-24">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#B4CDED]/30 text-[#344966] border border-[#B4CDED] text-sm font-medium mb-6">
+                <i data-lucide="target" class="w-4 h-4"></i>
+                <span>Для собственника коммерческой недвижимости</span>
+            </div>
+            <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight text-[#0D1821] mb-6 leading-tight font-heading">
+                Как закрыть убыток в 15 млн и выйти на <span class="text-[#344966]">10% рентабельности</span>
+            </h1>
+            <p class="text-lg md:text-xl text-[#7D92AD] max-w-3xl mb-10 leading-relaxed">
+                Интерактивная модель финансового оздоровления. Посмотрите расчеты на базе ваших реальных финансовых показателей за год.
+            </p>
+            <a href="#calculator" class="inline-flex items-center justify-center gap-2 bg-[#344966] text-white px-8 py-4 rounded-xl font-bold text-lg hover:bg-[#0D1821] transition-transform hover:scale-105 shadow-lg shadow-[#344966]/20">
+                настроить прибыль
+                <i data-lucide="arrow-right" class="w-5 h-5"></i>
+            </a>
+        </section>
+
+        <section class="max-w-5xl mx-auto px-4 sm:px-6 py-12">
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="bg-white border border-[#B4CDED] rounded-2xl p-6 sm:p-8 shadow-sm">
+                    <div class="text-[#7D92AD] text-sm font-medium mb-2">Ваша текущая ситуация</div>
+                    <div class="text-3xl font-bold text-[#EF4444] mb-4">-28.3% <span class="text-lg text-[#7D92AD] font-normal">рентабельность</span></div>
+                    <ul class="space-y-3 text-sm text-[#0D1821]">
+                        <li class="flex justify-between border-b border-[#E9F0F8] pb-2"><span>оборот:</span> <span class="font-mono font-medium">54.3 млн</span></li>
+                        <li class="flex justify-between border-b border-[#E9F0F8] pb-2"><span>чистый убыток:</span> <span class="font-mono text-[#EF4444] font-medium">-15.3 млн</span></li>
+                    </ul>
+                </div>
+                
+                <div class="bg-white border border-[#B4CDED] rounded-2xl p-6 sm:p-8 relative flex flex-col justify-center items-center text-center shadow-md">
+                    <div class="text-[#344966] text-sm font-medium mb-2">Финансовый разрыв</div>
+                    <div class="text-3xl sm:text-4xl font-extrabold text-[#344966] mb-2 whitespace-nowrap">
+                        20 803 400&nbsp;₽
+                    </div>
+                    <div class="text-sm text-[#7D92AD] mb-4">Такую сумму нужно сгенерировать за счет роста доходов и срезания затрат</div>
+                    <div class="inline-flex items-center gap-2 bg-[#EF4444]/10 border border-[#EF4444]/20 px-3 py-1.5 rounded-full">
+                        <div class="w-2 h-2 rounded-full bg-[#EF4444] animate-pulse shrink-0"></div>
+                        <span class="text-xs font-bold text-[#EF4444]">Бизнес генерирует убыток</span>
+                    </div>
+                </div>
+
+                <div class="bg-white border border-[#B4CDED] rounded-2xl p-6 sm:p-8 shadow-sm">
+                    <div class="text-[#7D92AD] text-sm font-medium mb-2">Целевая система</div>
+                    <div class="text-3xl font-bold text-[#0D1821] mb-4">10% <span class="text-lg text-[#7D92AD] font-normal">рентабельность</span></div>
+                    <ul class="space-y-3 text-sm text-[#0D1821]">
+                        <li class="flex justify-between border-b border-[#E9F0F8] pb-2"><span>оборот:</span> <span class="font-mono font-medium">54.3 млн</span></li>
+                        <li class="flex justify-between border-b border-[#E9F0F8] pb-2"><span>чистая прибыль:</span> <span class="font-mono text-[#344966] font-medium">5.4 млн</span></li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="calculator" class="max-w-5xl mx-auto px-4 sm:px-6 py-16">
+            <div class="bg-white border border-[#B4CDED] rounded-3xl p-5 sm:p-8 md:p-12 shadow-xl relative overflow-hidden">
+                
+                <h2 class="text-2xl sm:text-3xl font-bold text-[#0D1821] mb-2 font-heading relative z-10">Где зашиты резервы</h2>
+                <p class="text-sm sm:text-base text-[#7D92AD] mb-8 sm:mb-10 max-w-2xl relative z-10">Переход из минуса к 10% рентабельности требует жесткой работы. Сдвиньте ползунки и посмотрите эффект от роста выручки и агрессивной оптимизации расходов.</p>
+
+                <div class="grid md:grid-cols-2 gap-8 lg:gap-12 relative z-10">
+                    <div class="space-y-8 sm:space-y-10">
+                        
+                        <div>
+                            <div class="flex justify-between items-end mb-4 gap-2 sm:gap-4">
+                                <div class="min-w-0">
+                                    <div class="font-bold text-[#0D1821] mb-1 text-sm sm:text-base leading-tight">Рост выручки</div>
+                                    <div class="text-[10px] sm:text-xs text-[#7D92AD] leading-tight">индексация аренды, доп. услуги</div>
+                                </div>
+                                <div id="rev-pct-text" class="text-[#344966] font-mono font-bold text-sm sm:text-lg whitespace-nowrap shrink-0 text-right">увеличить на 0%</div>
+                            </div>
+                            <input type="range" id="rev-slider" min="0" max="30" step="1" value="0">
+                            <div class="mt-3 flex justify-between items-center bg-[#E9F0F8] px-3 sm:px-4 py-2 rounded-lg border border-[#B4CDED] gap-2 sm:gap-4">
+                                <span class="text-[10px] sm:text-xs text-[#7D92AD] shrink-0">добавили в кассу:</span>
+                                <span id="rev-added" class="font-mono text-[#059669] font-bold text-sm sm:text-base number-transition whitespace-nowrap shrink-0 text-right">+0&nbsp;₽</span>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between items-end mb-4 gap-2 sm:gap-4">
+                                <div class="min-w-0">
+                                    <div class="font-bold text-[#0D1821] mb-1 text-sm sm:text-base leading-tight">Себестоимость продаж</div>
+                                    <div class="text-[10px] sm:text-xs text-[#7D92AD] leading-tight">по отчету: 26.2 млн руб</div>
+                                </div>
+                                <div id="cogs-pct-text" class="text-[#344966] font-mono font-bold text-sm sm:text-lg whitespace-nowrap shrink-0 text-right">срезать на 0%</div>
+                            </div>
+                            <input type="range" id="cogs-slider" min="0" max="40" step="1" value="0">
+                            <div class="mt-3 flex justify-between items-center bg-[#E9F0F8] px-3 sm:px-4 py-2 rounded-lg border border-[#B4CDED] gap-2 sm:gap-4">
+                                <span class="text-[10px] sm:text-xs text-[#7D92AD] shrink-0">вернули в кассу:</span>
+                                <span id="cogs-saved" class="font-mono text-[#059669] font-bold text-sm sm:text-base number-transition whitespace-nowrap shrink-0 text-right">+0&nbsp;₽</span>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between items-end mb-4 gap-2 sm:gap-4">
+                                <div class="min-w-0">
+                                    <div class="font-bold text-[#0D1821] mb-1 text-sm sm:text-base leading-tight">Управленческие расходы</div>
+                                    <div class="text-[10px] sm:text-xs text-[#7D92AD] leading-tight">штат 12 человек: 22.2 млн руб</div>
+                                </div>
+                                <div id="admin-pct-text" class="text-[#344966] font-mono font-bold text-sm sm:text-lg whitespace-nowrap shrink-0 text-right">оптимизировать на 0%</div>
+                            </div>
+                            <input type="range" id="admin-slider" min="0" max="40" step="1" value="0">
+                            <div class="mt-3 flex justify-between items-center bg-[#E9F0F8] px-3 sm:px-4 py-2 rounded-lg border border-[#B4CDED] gap-2 sm:gap-4">
+                                <span class="text-[10px] sm:text-xs text-[#7D92AD] shrink-0">вернули в кассу:</span>
+                                <span id="admin-saved" class="font-mono text-[#059669] font-bold text-sm sm:text-base number-transition whitespace-nowrap shrink-0 text-right">+0&nbsp;₽</span>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between items-end mb-4 gap-2 sm:gap-4">
+                                <div class="min-w-0">
+                                    <div class="font-bold text-[#0D1821] mb-1 text-sm sm:text-base leading-tight">Прочие расходы</div>
+                                    <div class="text-[10px] sm:text-xs text-[#7D92AD] leading-tight">по отчету: 17.0 млн руб</div>
+                                </div>
+                                <div id="other-pct-text" class="text-[#344966] font-mono font-bold text-sm sm:text-lg whitespace-nowrap shrink-0 text-right">сократить на 0%</div>
+                            </div>
+                            <input type="range" id="other-slider" min="0" max="40" step="1" value="0">
+                            <div class="mt-3 flex justify-between items-center bg-[#E9F0F8] px-3 sm:px-4 py-2 rounded-lg border border-[#B4CDED] gap-2 sm:gap-4">
+                                <span class="text-[10px] sm:text-xs text-[#7D92AD] shrink-0">вернули в кассу:</span>
+                                <span id="other-saved" class="font-mono text-[#059669] font-bold text-sm sm:text-base number-transition whitespace-nowrap shrink-0 text-right">+0&nbsp;₽</span>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="bg-[#E9F0F8] border border-[#B4CDED] rounded-2xl p-5 sm:p-8 flex flex-col justify-between h-full w-full overflow-hidden">
+                        <div>
+                            <div class="text-[#7D92AD] text-xs sm:text-sm mb-4 sm:mb-6 pb-4 border-b border-[#B4CDED] font-medium">Расчет вашей динамики:</div>
+                            
+                            <div class="space-y-3 sm:space-y-4 mb-6 sm:mb-8">
+                                <div class="flex justify-between items-end gap-2 sm:gap-4">
+                                    <span class="text-[#0D1821] text-xs sm:text-sm shrink">текущий убыток</span>
+                                    <span id="base-profit-text" class="font-mono text-[#0D1821] font-medium text-sm sm:text-lg whitespace-nowrap shrink-0 text-right">-15 374 000&nbsp;₽</span>
+                                </div>
+                                <div class="flex justify-between items-end gap-2 sm:gap-4">
+                                    <span class="text-[#0D1821] text-xs sm:text-sm shrink">нашли денег</span>
+                                    <span id="extra-profit-text" class="font-mono text-[#059669] font-medium text-sm sm:text-lg number-transition whitespace-nowrap shrink-0 text-right">+0&nbsp;₽</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-white p-4 sm:p-6 rounded-xl border border-[#B4CDED] text-center relative overflow-hidden w-full shadow-sm">
+                            <div class="relative z-10 w-full">
+                                <div class="text-[#7D92AD] text-xs sm:text-sm mb-2 font-medium">Итоговая чистая прибыль</div>
+                                <div id="dynamic-profit-text" class="text-3xl sm:text-4xl md:text-5xl font-extrabold text-[#EF4444] font-mono tracking-tight mb-4 number-transition whitespace-nowrap overflow-hidden text-ellipsis">
+                                    -15 374 000&nbsp;₽
+                                </div>
+                                <div class="inline-flex items-center gap-1.5 sm:gap-2 bg-[#E9F0F8] px-3 sm:px-4 py-1.5 rounded-full border border-[#B4CDED] max-w-full">
+                                    <span class="text-[10px] sm:text-xs text-[#7D92AD] truncate">потенциальная рентабельность:</span>
+                                    <span id="dynamic-margin-text" class="text-[10px] sm:text-sm font-bold text-[#EF4444] number-transition whitespace-nowrap">-28.3%</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="max-w-5xl mx-auto px-4 sm:px-6 py-16">
+            <h2 class="text-2xl sm:text-3xl font-bold text-[#0D1821] mb-8 sm:mb-10 text-center font-heading">Почему эти деньги не найдет ваш бухгалтер</h2>
+            <div class="grid md:grid-cols-2 gap-6 sm:gap-8 items-stretch">
+                
+                <div class="bg-white border border-[#B4CDED] rounded-2xl p-6 sm:p-8 flex flex-col shadow-sm">
+                    <div class="text-[#7D92AD] font-bold mb-6 text-base sm:text-lg uppercase tracking-wider text-center">Главный бухгалтер</div>
+                    <ul class="space-y-6 text-sm text-[#0D1821] flex-1">
+                        <li class="flex gap-4 items-start">
+                            <i data-lucide="file-clock" class="w-6 h-6 text-[#7D92AD] shrink-0"></i>
+                            <div>
+                                <strong class="block text-[#0D1821] mb-1">Смотрит в прошлое</strong>
+                                фиксирует факт расходов и собирает закрывающие документы.
+                            </div>
+                        </li>
+                        <li class="flex gap-4 items-start">
+                            <i data-lucide="shield-alert" class="w-6 h-6 text-[#7D92AD] shrink-0"></i>
+                            <div>
+                                <strong class="block text-[#0D1821] mb-1">Защищает от штрафов</strong>
+                                его главная метрика - отсутствие претензий со стороны налоговой инспекции.
+                            </div>
+                        </li>
+                        <li class="flex gap-4 items-start">
+                            <i data-lucide="receipt" class="w-6 h-6 text-[#7D92AD] shrink-0"></i>
+                            <div>
+                                <strong class="block text-[#0D1821] mb-1">Оплачивает счета</strong>
+                                проводит платежи по сметам, которые уже утверждены вами или подрядчиками.
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="bg-[#0D1821] border border-[#344966] rounded-2xl p-6 sm:p-8 shadow-xl relative flex flex-col">
+                    <div class="absolute -top-3 right-6 sm:right-8 bg-[#344966] text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wide">Моя роль</div>
+                    <div class="text-white font-bold mb-6 text-base sm:text-lg uppercase tracking-wider text-center">Финансовый директор</div>
+                    <ul class="space-y-6 text-sm text-[#B4CDED] flex-1">
+                        <li class="flex gap-4 items-start">
+                            <i data-lucide="telescope" class="w-6 h-6 text-[#059669] shrink-0"></i>
+                            <div>
+                                <strong class="block text-white mb-1">Смотрит в будущее</strong>
+                                планирует рост прибыли и декомпозирует цель в 10% рентабельности на конкретные шаги.
+                            </div>
+                        </li>
+                        <li class="flex gap-4 items-start">
+                            <i data-lucide="trending-up" class="w-6 h-6 text-[#059669] shrink-0"></i>
+                            <div>
+                                <strong class="block text-white mb-1">Защищает прибыль</strong>
+                                его главная метрика - увеличение количества денег на ваших счетах.
+                            </div>
+                        </li>
+                        <li class="flex gap-4 items-start">
+                            <i data-lucide="ban" class="w-6 h-6 text-[#059669] shrink-0"></i>
+                            <div>
+                                <strong class="block text-white mb-1">Режет косты</strong>
+                                блокирует сомнительные счета, проводит аудит смет и заставляет подрядчиков снижать цены.
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                
+            </div>
+        </section>
+
+        <section class="max-w-5xl mx-auto px-4 sm:px-6 py-16 border-t border-[#B4CDED]">
+            <h2 class="text-2xl sm:text-3xl font-bold text-[#0D1821] mb-10 sm:mb-12 text-center font-heading">План действий</h2>
+            
+            <div class="grid md:grid-cols-3 gap-8 relative">
+                <div class="hidden md:block absolute top-8 left-0 w-full h-px bg-[#B4CDED] -z-10"></div>
+                
+                <div class="bg-white border border-[#B4CDED] rounded-2xl p-6 relative shadow-sm">
+                    <div class="w-16 h-16 bg-[#E9F0F8] border border-[#B4CDED] rounded-full flex items-center justify-center font-bold text-[#344966] text-xl absolute -top-8 left-6">1</div>
+                    <div class="pt-8 text-[#7D92AD] text-sm mb-2">1-14 дней</div>
+                    <div class="font-bold text-lg text-[#0D1821] mb-2">Аудит финансов</div>
+                    <p class="text-sm text-[#0D1821] leading-relaxed">
+                        анализируем договоры аренды на предмет скрытого потенциала роста. параллельно разбираем статью "прочие расходы" на 17 млн для выявления потерь.
+                    </p>
+                </div>
+
+                <div class="bg-white border border-[#B4CDED] rounded-2xl p-6 relative shadow-sm">
+                    <div class="w-16 h-16 bg-[#E9F0F8] border border-[#B4CDED] rounded-full flex items-center justify-center font-bold text-[#344966] text-xl absolute -top-8 left-6">2</div>
+                    <div class="pt-8 text-[#7D92AD] text-sm mb-2">15-30 дней</div>
+                    <div class="font-bold text-lg text-[#0D1821] mb-2">Сборка контроля</div>
+                    <p class="text-sm text-[#0D1821] leading-relaxed">
+                        формируем план индексации ставок. одновременно внедряем жесткую систему согласования платежей для отсечения нецелевых трат.
+                    </p>
+                </div>
+
+                <div class="bg-white border border-[#344966] rounded-2xl p-6 relative shadow-sm">
+                    <div class="w-16 h-16 bg-[#344966] border border-[#0D1821] rounded-full flex items-center justify-center font-bold text-white text-xl absolute -top-8 left-6 shadow-[0_0_15px_rgba(52,73,102,0.3)]">3</div>
+                    <div class="pt-8 text-[#7D92AD] text-sm mb-2">3-6 месяцев</div>
+                    <div class="font-bold text-lg text-[#0D1821] mb-2">Выход из минуса</div>
+                    <p class="text-sm text-[#0D1821] leading-relaxed">
+                        срезаем лишние затраты в отчете. выводим бизнес из убытков и выстраиваем базу для достижения 10% рентабельности.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section class="max-w-4xl mx-auto px-4 sm:px-6 py-16 sm:py-20 text-center">
+            <h2 class="text-3xl sm:text-4xl font-bold text-[#0D1821] mb-6 font-heading">Готовы обсудить ваши цифры?</h2>
+            <p class="text-lg sm:text-xl text-[#7D92AD] mb-10 max-w-2xl mx-auto">
+                Нажмите кнопку ниже. Я пришлю вам детальный разбор ошибок в учете и покажу сценарий выхода из убытков.
+            </p>
+            <a href="#" onclick="event.preventDefault()" class="inline-flex items-center gap-3 bg-[#344966] text-white px-6 sm:px-8 py-4 sm:py-5 rounded-2xl font-bold text-base sm:text-lg hover:bg-[#0D1821] transition-all shadow-md shadow-[#344966]/20 hover:scale-105 w-full sm:w-auto justify-center">
+                <svg class="w-6 h-6 shrink-0" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+                </svg>
+                получить разбор в Telegram
+            </a>
+            
+            <div class="mt-10 bg-white border border-[#B4CDED] px-5 sm:px-6 py-5 rounded-2xl text-left max-w-xl mx-auto flex items-start gap-4 shadow-sm">
+                <i data-lucide="shield-check" class="w-8 h-8 text-[#344966] shrink-0 mt-1"></i>
+                <div>
+                    <h4 class="text-[#0D1821] font-bold mb-1">Оплата за результат</h4>
+                    <p class="text-sm text-[#0D1821] leading-relaxed">
+                        часть моего гонорара напрямую зависит от выхода на целевые 10%. я зарабатываю только тогда, когда бизнес стабильно приносит вам новые деньги.
+                    </p>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <div id="sticky-bar" class="fixed bottom-0 left-0 w-full bg-[#0D1821] border-t border-[#344966] p-4 transform translate-y-full transition-transform duration-300 z-50 flex justify-center shadow-[0_-10px_40px_rgba(0,0,0,0.2)]">
+        <div class="max-w-5xl w-full flex flex-col sm:flex-row items-center justify-between gap-3 sm:gap-4">
+            <div class="flex items-center gap-3 sm:gap-4 w-full sm:w-auto justify-between sm:justify-start">
+                <div class="text-xs sm:text-sm text-[#7D92AD]">ваша новая прибыль:</div>
+                <div id="sticky-profit" class="text-xl sm:text-2xl font-bold text-[#EF4444] font-mono whitespace-nowrap">-15 374 000&nbsp;₽</div>
+            </div>
+            <a href="#" onclick="event.preventDefault()" class="bg-[#344966] text-white px-6 py-2.5 rounded-xl font-bold text-sm hover:bg-[#B4CDED] hover:text-[#0D1821] transition-colors w-full sm:w-auto text-center shrink-0 shadow-sm">
+                обсудить в Telegram
+            </a>
+        </div>
+    </div>
+
+    <script>
+        const baseRevenue = 54294000; 
+        const baseProfit = -15374000;
+        
+        const baseCogs = 26261000;
+        const baseAdmin = 22229000;
+        const baseOther = 17029000;
+
+        const formatMoney = (num) => {
+            const sign = num < 0 ? '-' : '';
+            return sign + Math.abs(Math.round(num)).toLocaleString('ru-RU') + '\u00A0₽';
+        };
+
+        function updateCalculator() {
+            const revPct = parseFloat(document.getElementById('rev-slider').value) || 0;
+            const cogsPct = parseFloat(document.getElementById('cogs-slider').value) || 0;
+            const adminPct = parseFloat(document.getElementById('admin-slider').value) || 0;
+            const otherPct = parseFloat(document.getElementById('other-slider').value) || 0;
+
+            document.getElementById('rev-pct-text').innerText = `увеличить на ${revPct}%`;
+            document.getElementById('cogs-pct-text').innerText = `срезать на ${cogsPct}%`;
+            document.getElementById('admin-pct-text').innerText = `оптимизировать на ${adminPct}%`;
+            document.getElementById('other-pct-text').innerText = `сократить на ${otherPct}%`;
+
+            const addedRev = baseRevenue * (revPct / 100);
+            const savedCogs = baseCogs * (cogsPct / 100);
+            const savedAdmin = baseAdmin * (adminPct / 100);
+            const savedOther = baseOther * (otherPct / 100);
+
+            document.getElementById('rev-added').innerText = `+${formatMoney(addedRev)}`;
+            document.getElementById('cogs-saved').innerText = `+${formatMoney(savedCogs)}`;
+            document.getElementById('admin-saved').innerText = `+${formatMoney(savedAdmin)}`;
+            document.getElementById('other-saved').innerText = `+${formatMoney(savedOther)}`;
+
+            const extraProfit = addedRev + savedCogs + savedAdmin + savedOther;
+            const dynamicRevenue = baseRevenue + addedRev;
+            const dynamicProfit = baseProfit + extraProfit;
+            const dynamicMargin = (dynamicProfit / dynamicRevenue) * 100;
+
+            document.getElementById('extra-profit-text').innerText = `+${formatMoney(extraProfit)}`;
+            document.getElementById('dynamic-profit-text').innerText = formatMoney(dynamicProfit);
+            
+            const marginEl = document.getElementById('dynamic-margin-text');
+            const profitTextEl = document.getElementById('dynamic-profit-text');
+            const stickyProfitEl = document.getElementById('sticky-profit');
+            
+            marginEl.innerText = `${dynamicMargin.toFixed(1)}%`;
+            
+            // Логика смены цвета: минус = красный, плюс = зеленый акцент
+            if (dynamicProfit < 0) {
+                marginEl.className = 'text-[10px] sm:text-sm font-bold text-[#EF4444] number-transition whitespace-nowrap';
+                profitTextEl.className = 'text-3xl sm:text-4xl md:text-5xl font-extrabold text-[#EF4444] font-mono tracking-tight mb-4 number-transition whitespace-nowrap overflow-hidden text-ellipsis';
+                stickyProfitEl.className = 'text-xl sm:text-2xl font-bold text-[#EF4444] font-mono whitespace-nowrap';
+            } else {
+                marginEl.className = 'text-[10px] sm:text-sm font-bold text-[#059669] number-transition whitespace-nowrap';
+                profitTextEl.className = 'text-3xl sm:text-4xl md:text-5xl font-extrabold text-[#059669] font-mono tracking-tight mb-4 number-transition whitespace-nowrap overflow-hidden text-ellipsis';
+                stickyProfitEl.className = 'text-xl sm:text-2xl font-bold text-[#059669] font-mono whitespace-nowrap';
+            }
+
+            stickyProfitEl.innerText = formatMoney(dynamicProfit);
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('rev-slider').addEventListener('input', updateCalculator);
+            document.getElementById('cogs-slider').addEventListener('input', updateCalculator);
+            document.getElementById('admin-slider').addEventListener('input', updateCalculator);
+            document.getElementById('other-slider').addEventListener('input', updateCalculator);
+            updateCalculator();
+            lucide.createIcons();
+
+            const stickyBar = document.getElementById('sticky-bar');
+            const calculatorSection = document.getElementById('calculator');
+            
+            window.addEventListener('scroll', () => {
+                const rect = calculatorSection.getBoundingClientRect();
+                if (rect.bottom < window.innerHeight && window.scrollY > 500) {
+                    stickyBar.classList.remove('translate-y-full');
+                } else {
+                    stickyBar.classList.add('translate-y-full');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
